@@ -16,7 +16,7 @@ const sortedPosts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.
       
       <div class="posts-list">
         {sortedPosts.map((post) => (
-          <a href={`/blog/${post.slug}`} class="post-item fade-in">
+          <a href={`/blog/${post.id}`} class="post-item fade-in">
             <div class="post-meta">
               <time>{post.data.date.toLocaleDateString('ja-JP')}</time>
               {post.data.tags && (

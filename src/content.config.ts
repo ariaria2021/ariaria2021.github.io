@@ -1,22 +1,24 @@
-import { z, defineCollection } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const blogCollection = defineCollection({
-    type: 'content',
+    loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/blog' }),
     schema: z.object({
         title: z.string(),
         description: z.string(),
-        date: z.date(),
+        date: z.coerce.date(),
         tags: z.array(z.string()).optional(),
         draft: z.boolean().optional().default(false),
     }),
 });
 
 const projectsCollection = defineCollection({
-    type: 'content',
+    loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/projects' }),
     schema: z.object({
         title: z.string(),
         description: z.string(),
-        date: z.date(),
+        date: z.coerce.date(),
         tags: z.array(z.string()).optional(),
         github: z.string().optional(),
         demo: z.string().optional(),
@@ -28,6 +30,6 @@ const projectsCollection = defineCollection({
 });
 
 export const collections = {
-    'blog': blogCollection,
-    'projects': projectsCollection,
+    blog: blogCollection,
+    projects: projectsCollection,
 };

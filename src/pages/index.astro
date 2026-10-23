@@ -41,7 +41,7 @@ const featuredProjects = allProjects
       </div>
       <div class="grid grid-3">
         {latestPosts.map((post) => (
-          <a href={`/blog/${post.slug}`} class="card post-card">
+          <a href={`/blog/${post.id}`} class="card post-card">
             <time class="post-date">
               {post.data.date.toLocaleDateString('ja-JP')}
             </time>
